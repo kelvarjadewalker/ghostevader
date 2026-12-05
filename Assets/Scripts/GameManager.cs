@@ -1,5 +1,7 @@
 using UnityEngine;
 using System.Collections;
+using UnityEngine.SceneManagement;
+
 
 public class GameManager : MonoBehaviour
 {
@@ -35,6 +37,10 @@ public class GameManager : MonoBehaviour
     }
     
     // Internal Functions
+    private void GameOver()
+    {
+        uiManager.DisplayGameOverPanel(true);
+    }
 
     private void StartGame()
     {
@@ -47,6 +53,8 @@ public class GameManager : MonoBehaviour
         uiManager.SetLivesText(NumberOfLives);
         uiManager.SetScoreText(CurrentScore);
         uiManager.SetHighScoreText(HighScore);
+        uiManager.DisplayGameOverPanel(false);
+        uiManager.DisplayPauseGamePanel(false);
         StartRound();
     }
 
@@ -55,7 +63,6 @@ public class GameManager : MonoBehaviour
         _playerScript = Instantiate(playerPrefab, Vector2.zero, Quaternion.identity);
         enemySpawnerScript.StartSpawner();
         pickupSpawnerScript.StartSpawner();
-        Debug.Log($"Player has {NumberOfLives} lives");
     }
     
     // Internal Functions
@@ -64,6 +71,7 @@ public class GameManager : MonoBehaviour
         yield return new WaitForSeconds(timeBetweenRounds);
         StartRound();
     }
+
     
     // External Functions
     public void IncrementScore(int points)
@@ -82,7 +90,6 @@ public class GameManager : MonoBehaviour
     
     public void PlayerHasDied()
     {
-        Debug.Log("Player Has Died");
         enemySpawnerScript.StopSpawner();
         pickupSpawnerScript.StopSpawner();
         NumberOfLives--;
@@ -94,7 +101,7 @@ public class GameManager : MonoBehaviour
         }
         else
         {
-            Debug.Log("Game Over !!!");
+            GameOver();
         }
 
     }
@@ -118,6 +125,12 @@ public class GameManager : MonoBehaviour
     public void ResetScore()
     {
         CurrentScore = 0;
+    }
+
+    public void RestartGame()
+    {
+        var sceneName = SceneManager.GetActiveScene().name;
+        SceneManager.LoadScene(sceneName);
     }
 
     public void ResetHighScore()

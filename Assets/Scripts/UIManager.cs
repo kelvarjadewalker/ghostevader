@@ -8,6 +8,7 @@ public class UIManager : MonoBehaviour
     [SerializeField] private TextMeshProUGUI highScoreText;
     [SerializeField] private TextMeshProUGUI livesText;
     [SerializeField] private GameObject pauseGamePanel;
+    [SerializeField] private GameObject gameOverPanel;
     
 
     // Unity Events
@@ -18,11 +19,16 @@ public class UIManager : MonoBehaviour
         SetLivesText(initialValue);
         SetScoreText(initialValue);
         DisplayPauseGamePanel(false);
+        DisplayGameOverPanel(false);
     }
     
 
 
     // External Functions
+    public void DisplayGameOverPanel(bool show)
+    {
+        gameOverPanel.SetActive(show);
+    }
     public void DisplayPauseGamePanel(bool show)
     {
         pauseGamePanel.SetActive(show);
