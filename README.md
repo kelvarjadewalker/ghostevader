@@ -42,7 +42,7 @@ No balancing is planned for the demo. We will consider adding a mechanic where t
 
 The game will be published to Itch.io as a web build, so we can walk through the process of publishing a simple game there.
 
-You can find the final ![Itch.IO](https://kelvarjadewalker.itch.io/ghost-evader) game.
+You can find the final [Itch.IO](https://kelvarjadewalker.itch.io/ghost-evader) game.
 
 ## Future Expansion
 
